@@ -1,33 +1,37 @@
 <!DOCTYPE html>
-9i<html lang="bn">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-      <title>সবকিছু — Privacy & Feed Hub</title>
-        <link rel="stylesheet" href="style.css" />
-        </head>
-        <body<link rel="manifest" href="manifest.json">
-          <meta name="theme-color" content="#0f172a">
-          <header class="topbar">
-              <h1>সবকিছু</h1>
-                  <input id="searchInput" type="search" placeholder="খুঁজুন..." />
-                    </header>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>সবকিছু — Privacy & Feed Hub</title>
+  <meta name="theme-color" content="#0f172a" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>সবকিছু</h1>
+    <input id="searchInput" type="search" placeholder="খুঁজুন..." aria-label="খুঁজুন" />
+  </header>
 
-                      <main class="container">
-                          <section class="card">
-                                <h2>Feed & Collector</h2>
-                                      <textarea id="noteInput" rows="3" placeholder="নোট, লিংক বা লেখা সংরক্ষণ করুন..."></textarea>
-                                            <button id="saveBtn" type="button">সংরক্ষণ করুন</button>
-                                                  <ul id="itemsList"></ul>
-                                                      </section>
-                                                        </main>
+  <main class="container">
+    <section class="card" aria-label="নতুন তথ্য যুক্ত করুন">
+      <textarea id="noteInput" placeholder="এখানে আপনার নোট বা তথ্য লিখুন..."></textarea>
+      <button id="saveBtn" type="button">সংরক্ষণ করুন</button>
+    </section>
 
-                                                          <script src="app.js"></script>
-                                                         <script>
-                                                           if ("serviceWorker" in navigator) {
-                                                               window.addEventListener("load", () => {
-                                                                     navigator.serviceWorker.register("./sw.js").catch(() => {});
-                                                                         });
-                                                                           }
-                                                                         </script> </body>
-                                                          </html>
+    <ul id="itemsList" aria-live="polite"></ul>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch((err) => {
+          console.error("Service Worker registration failed:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
