@@ -6,7 +6,8 @@
       <title>সবকিছু — Privacy & Feed Hub</title>
         <link rel="stylesheet" href="style.css" />
         </head>
-        <body>
+        <body<link rel="manifest" href="manifest.json">
+          <meta name="theme-color" content="#0f172a">
           <header class="topbar">
               <h1>সবকিছু</h1>
                   <input id="searchInput" type="search" placeholder="খুঁজুন..." />
@@ -22,5 +23,11 @@
                                                         </main>
 
                                                           <script src="app.js"></script>
-                                                          </body>
+                                                         <script>
+                                                           if ("serviceWorker" in navigator) {
+                                                               window.addEventListener("load", () => {
+                                                                     navigator.serviceWorker.register("./sw.js").catch(() => {});
+                                                                         });
+                                                                           }
+                                                                         </script> </body>
                                                           </html>
