@@ -1,3 +1,4 @@
+app.js
 const noteInput = document.getElementById("noteInput");
 const saveBtn = document.getElementById("saveBtn");
 const itemsList = document.getElementById("itemsList");
