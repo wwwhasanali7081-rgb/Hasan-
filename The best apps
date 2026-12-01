@@ -1,1 +1,163 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17132f">
+<title>SAFE NET PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#17132f;
+ color:white;
+ text-align:center;
+}
+header{padding:25px 15px;background:#241c48}
+h1{color:#e5c46a;margin:5px}
+.subtitle{color:#ddd}
+.container{padding:20px;max-width:650px;margin:auto}
+.card{
+ background:#29234b;
+ padding:20px;
+ margin:15px 0;
+ border-radius:14px;
+}
+.games{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+button{
+ background:#e5c46a;
+ color:#17132f;
+ border:0;
+ padding:14px;
+ border-radius:9px;
+ font-weight:bold;
+ cursor:pointer;
+ width:100%;
+}
+.game-btn{min-height:65px}
+#gameArea{margin-top:20px}
+#board{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ max-width:300px;
+ margin:15px auto;
+}
+.cell{
+ height:85px;
+ font-size:32px;
+ background:#49406f;
+ color:white;
+ border:1px solid #e5c46a;
+}
+footer{padding:20px;color:#aaa}
+</style>
+</head>
+<body>
+
+<header>
+<h1>SAFE NET PRO</h1>
+<p class="subtitle">আপনার নিরাপত্তা, আমাদের অঙ্গীকার</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>স্বাগতম</h2>
+<p>আপনার পছন্দের Skill Game খেলুন।</p>
+</div>
+
+<div class="card">
+<h2>গেম নির্বাচন করুন</h2>
+<div class="games">
+<button class="game-btn" onclick="startGame('tic')">Tic Tac Toe</button>
+<button class="game-btn" onclick="message('Chess শীঘ্রই আসছে')">Chess</button>
+<button class="game-btn" onclick="message('Sudoku শীঘ্রই আসছে')">Sudoku</button>
+<button class="game-btn" onclick="message('Quiz শীঘ্রই আসছে')">Quiz</button>
+</div>
+</div>
+
+<div class="card" id="gameArea">
+<h2>Game Center</h2>
+<p id="status">একটি গেম নির্বাচন করুন।</p>
+<div id="board"></div>
+<button id="reset" onclick="resetGame()" hidden>নতুন খেলা</button>
+</div>
+</div>
+
+<footer>SAFE NET PRO © 2026</footer>
+
+<script>
+let cells=Array(9).fill("");
+let finished=false;
+
+function message(text){
+ document.getElementById("status").textContent=text;
+ document.getElementById("board").innerHTML="";
+}
+
+function startGame(){
+ cells=Array(9).fill("");
+ finished=false;
+ document.getElementById("status").textContent="আপনার চাল: X";
+ document.getElementById("reset").hidden=false;
+ render();
+}
+
+function render(){
+ const board=document.getElementById("board");
+ board.innerHTML="";
+ cells.forEach((value,i)=>{
+  const btn=document.createElement("button");
+  btn.className="cell";
+  btn.textContent=value;
+  btn.disabled=!!value||finished;
+  btn.onclick=()=>move(i);
+  board.appendChild(btn);
+ });
+}
+
+const wins=[
+ [0,1,2],[3,4,5],[6,7,8],
+ [0,3,6],[1,4,7],[2,5,8],
+ [0,4,8],[2,4,6]
+];
+
+function move(i){
+ if(finished||cells[i])return;
+ cells[i]="X";
+ check();
+ if(!finished){
+  const empty=cells.map((v,i)=>v===""?i:-1).filter(i=>i>=0);
+  if(empty.length){
+   const choice=empty[Math.floor(Math.random()*empty.length)];
+   cells[choice]="O";
+   check();
+  }
+ }
+ render();
+}
+
+function check(){
+ if(wins.some(w=>w.every(i=>cells[i]==="X"))){
+  finished=true;
+  document.getElementById("status").textContent="অভিনন্দন! আপনি জিতেছেন।";
+ }else if(wins.some(w=>w.every(i=>cells[i]==="O"))){
+  finished=true;
+  document.getElementById("status").textContent="কম্পিউটার জিতেছে। আবার চেষ্টা করুন।";
+ }else if(cells.every(Boolean)){
+  finished=true;
+  document.getElementById("status").textContent="খেলা ড্র হয়েছে।";
+ }
+}
+
+function resetGame(){startGame();}
+</script>
+</body>
+</html>
+
